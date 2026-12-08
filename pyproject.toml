@@ -16,6 +16,7 @@ dependencies = [
     "python-calamine>=0.10.0",
     "scikit-learn>=1.9.1",
     "tensorflow>=2.22.0",
+    "timestral",
     "torch>=2.14.1",
     "xlrd>=2.0.2",
 ]
@@ -38,3 +39,4 @@ explicit = true
 
 [tool.uv.sources]
 torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32'" }]
+timestral = { git = "https://github.com/mistralai/timestral.git" }
