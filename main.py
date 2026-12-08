@@ -160,3 +160,5 @@ for h in [1, 2, 4]:                                  # 15, 30 et 60 minutes
     pred = modele_naif(df, h)
     mae, rmse = evaluer(test["cgm"], pred.loc[test.index])
     print(f"Horizon {h * 15:>2} min : MAE = {mae:5.1f} mg/dL   RMSE = {rmse:5.1f} mg/dL")
+
+### 
