@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "chronos-forecasting>=3.0",
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "openpyxl>=3.1.5",
@@ -15,6 +16,7 @@ dependencies = [
     "python-calamine>=0.10.0",
     "scikit-learn>=1.9.1",
     "tensorflow>=2.22.0",
+    "torch>=2.14.1",
     "xlrd>=2.0.2",
 ]
 
@@ -27,3 +29,12 @@ build-backend = "uv_build"
 
 [tool.uv]
 link-mode = "copy"
+
+# PyTorch : version CUDA sous Windows (fonctionne aussi sans GPU), version PyPI ailleurs
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130", marker = "sys_platform == 'win32'" }]
